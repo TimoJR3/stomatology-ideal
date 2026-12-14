@@ -141,7 +141,8 @@ function readSpot(el) {
 
 function target() {
   const s = spots.map(readSpot);
-  const m = innerHeight * 0.5;
+  // вверху страницы зуб стоит ровно в первой точке, даже если она выше середины экрана
+  const m = Math.min(innerHeight * 0.5, s[0].cy + 2 * scrollY);
   let i = 0, e = 0;
   if (m <= s[0].cy) { i = 0; e = 0; }
   else if (m >= s[s.length - 1].cy) { i = s.length - 1; e = 0; }
